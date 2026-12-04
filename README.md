@@ -1,0 +1,13 @@
+# TP Services Réseaux Avancés
+
+**Karol Birane Fall – L3 GLSI – DGI-ESP / UCAD – Année 2026-2027**
+
+Enseignant : Dr. GUEYE
+
+Ce dépôt regroupe les rapports des travaux pratiques du module Services Réseaux Avancés. Chaque TP a son propre dossier, avec son rapport (`README.md`) et ses captures d'écran (`images/`).
+
+| TP | Sujet | Rapport |
+|---|---|---|
+| TP 1 | Mise en place du protocole SSH : connexion à distance, authentification par clés, tunnels SSH | [Voir le rapport](TP1-SSH/README.md) |
+| TP 2 | Configuration et utilisation de VNC et noVNC : bureau à distance, accès par navigateur, sécurisation par SSH | [Voir le rapport](TP2-VNC-noVNC/README.md) |
+| TP 3 | Bureau à distance avec RDP | [Voir le rapport](TP3-RDP/README.md) |
