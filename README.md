@@ -12,3 +12,4 @@ Ce dépôt regroupe les rapports des travaux pratiques du module Services Résea
 | TP 2 | Configuration et utilisation de VNC et noVNC : bureau à distance, accès par navigateur, sécurisation par SSH | [Voir le rapport](TP2-VNC-noVNC/README.md) |
 | TP 3 | Bureau à distance avec RDP : serveur RDP sous Ubuntu, clients Windows App (macOS) et Remmina | [Voir le rapport](TP3-RDP/README.md) |
 | TP 4 | Déploiement d'un serveur DHCP Kea : pool, réservation, cycle DORA, backend MySQL et API REST | [Voir le rapport](TP4-DHCP/README.md) |
+| TP 5 | Mise en place d'un serveur DNS avec BIND9 : zones directe et inverse, enregistrements A, CNAME, MX, PTR, tests avec dig | [Voir le rapport](TP5-DNS/README.md) |
