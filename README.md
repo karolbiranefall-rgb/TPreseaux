@@ -13,3 +13,4 @@ Ce dépôt regroupe les rapports des travaux pratiques du module Services Résea
 | TP 3 | Bureau à distance avec RDP : serveur RDP sous Ubuntu, clients Windows App (macOS) et Remmina | [Voir le rapport](TP3-RDP/README.md) |
 | TP 4 | Déploiement d'un serveur DHCP Kea : pool, réservation, cycle DORA, backend MySQL et API REST | [Voir le rapport](TP4-DHCP/README.md) |
 | TP 5 | Mise en place d'un serveur DNS avec BIND9 : zones directe et inverse, enregistrements A, CNAME, MX, PTR, tests avec dig | [Voir le rapport](TP5-DNS/README.md) |
+| TP 5 (suite) | En binôme avec Oumy Traoré, via ZeroTier : DNS primaire et secondaire, cache récursif, intégration Kea, transferts signés TSIG, filtrage du port 53 | [Voir le rapport](https://github.com/karolbiranefall-rgb/TP-DNS-karol-Oumy-) |
