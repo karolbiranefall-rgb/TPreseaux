@@ -265,10 +265,10 @@ ls /usr/lib/$(uname -m)-linux-gnu/kea/hooks/
 
 ```bash
 sudo mariadb -e "CREATE DATABASE kea;
-CREATE USER 'kea'@'localhost' IDENTIFIED BY 'Passer123';
+CREATE USER 'kea'@'localhost' IDENTIFIED BY '<mot_de_passe_bdd>';
 GRANT ALL PRIVILEGES ON kea.* TO 'kea'@'localhost';
 SET GLOBAL log_bin_trust_function_creators = 1;"
-sudo kea-admin db-init mysql -u kea -p Passer123 -n kea
+sudo kea-admin db-init mysql -u kea -p <mot_de_passe_bdd> -n kea
 ```
 
 `kea-admin` détecte MariaDB 11.8.6 et crée le schéma de Kea en **version 30.0** (19.0 dans le cours, avec Kea 2.4).
@@ -291,7 +291,7 @@ Trois blocs sont ajoutés ou modifiés dans `/etc/kea/kea-dhcp4.conf` :
   "type": "mysql",
   "name": "kea",
   "user": "kea",
-  "password": "Passer123",
+  "password": "<mot_de_passe_bdd>",
   "host": "127.0.0.1",
   "port": 3306
 }
@@ -330,7 +330,7 @@ sudo DEBIAN_FRONTEND=noninteractive apt install kea-ctrl-agent -y
 Sur Ubuntu, l'agent écoute sur `127.0.0.1:8000` comme dans le cours, mais son API est protégée par une authentification *basic* (utilisateur `kea-api`, mot de passe lu dans `/etc/kea/kea-api-password`). Le fichier de mot de passe est créé avec des droits restreints, puis l'agent est démarré :
 
 ```bash
-echo -n 'ApiPasser123' | sudo tee /etc/kea/kea-api-password > /dev/null
+echo -n '<mot_de_passe_api>' | sudo tee /etc/kea/kea-api-password > /dev/null
 sudo chown root:_kea /etc/kea/kea-api-password
 sudo chmod 640 /etc/kea/kea-api-password
 sudo systemctl enable --now kea-ctrl-agent
@@ -343,7 +343,7 @@ sudo systemctl enable --now kea-ctrl-agent
 **Liste des baux actifs (`lease4-get-all`) :**
 
 ```bash
-curl -s -u kea-api:ApiPasser123 -X POST -H "Content-Type: application/json" \
+curl -s -u kea-api:<mot_de_passe_api> -X POST -H "Content-Type: application/json" \
   -d '{ "command": "lease4-get-all", "service": ["dhcp4"] }' \
   http://127.0.0.1:8000 | python3 -m json.tool
 ```
@@ -357,11 +357,11 @@ L'API répond `"result": 0` et `"2 IPv4 lease(s) found."`, dont le bail `192.168
 **Configuration active (`config-get`) et réservation à chaud (`reservation-add`) :**
 
 ```bash
-curl -s -u kea-api:ApiPasser123 -X POST -H "Content-Type: application/json" \
+curl -s -u kea-api:<mot_de_passe_api> -X POST -H "Content-Type: application/json" \
   -d '{ "command": "config-get", "service": ["dhcp4"] }' \
   http://127.0.0.1:8000 | python3 -m json.tool | head -n 25
 
-curl -s -u kea-api:ApiPasser123 -X POST -H "Content-Type: application/json" \
+curl -s -u kea-api:<mot_de_passe_api> -X POST -H "Content-Type: application/json" \
   -d '{ "command": "reservation-add", "service": ["dhcp4"], "arguments": { "reservation": { "subnet-id": 1, "hw-address": "08:00:27:11:22:33", "ip-address": "192.168.10.60" }, "operation-target": "memory" } }' \
   http://127.0.0.1:8000 | python3 -m json.tool
 ```
